@@ -48,6 +48,12 @@ function formula(tex, block) {
   return box;
 }
 
+// What Claude added, and what it thinks is wrong in your notes.
+export function importNotes({ addedByClaude = [], check = [] }) {
+  const part = (label, list) => list.length ? h('div', { class: 'remark' }, h('b', {}, label), h('ul', {}, list.map(t => h('li', {}, richText(t))))) : '';
+  return h('div', {}, part('Check this', check), part('Added by Claude', addedByClaude));
+}
+
 // Asks a yes or no question in the page. Returns true for yes.
 export function confirmBox(message, yes, no = 'Cancel') {
   const box = document.getElementById('ask');

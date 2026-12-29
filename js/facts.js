@@ -13,7 +13,9 @@ export const newId = () => Date.now().toString(36) + '-' + Math.random().toStrin
 // kind: 'open' (typed or on paper), 'number' (value and unit), 'choice' (one right option)
 export const emptyQuestion = level => ({ level, text: '', kind: level === 'recognise' ? 'choice' : 'open', answer: '', right: '', wrong: ['', '', ''], value: '', unit: '', tolerance: 2 });
 
-const str = v => typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '';
+// Long numbers become short: 30860000000000000 is written 3.086e16.
+const short = n => n !== 0 && (Math.abs(n) >= 1e7 || Math.abs(n) < 1e-4) ? n.toExponential().replace('e+', 'e') : String(n);
+const str = v => typeof v === 'string' ? v.trim() : typeof v === 'number' ? short(v) : '';
 const texts = v => Array.isArray(v) ? v.map(str).filter(Boolean) : [];
 
 function cleanQuestion(q, n, problems) {
@@ -49,6 +51,8 @@ export function cleanFact(raw, today = toDay()) {
     answer: str(raw.answer),
     keyPoints: texts(raw.keyPoints).slice(0, MAX_POINTS),
     questions: (Array.isArray(raw.questions) ? raw.questions : []).map((q, i) => cleanQuestion(q, i + 1, problems)),
+    // Notes from a Claude import: what was not in your notes, and what looked wrong
+    addedByClaude: texts(raw.addedByClaude), check: texts(raw.check),
     added: isDay(raw.added) ? raw.added : today,
     createdAt: Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now(),
     // Schedule: the next test day, the place in the list of intervals, and the level to ask

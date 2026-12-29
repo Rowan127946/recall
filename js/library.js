@@ -1,5 +1,5 @@
 // The Library: the list of facts, and one open fact.
-import { h, dot, richText, confirmBox } from './dom.js';
+import { h, dot, richText, importNotes, confirmBox } from './dom.js';
 import { TYPES, LEVELS, RESULTS, titleOf } from './facts.js';
 import { SORTS, selectRows, countResults } from './stats.js';
 import { store, rows, answersOf, deleteFact, onChange } from './store.js';
@@ -57,8 +57,8 @@ function drawList() {
   count.textContent = list.length + (list.length === 1 ? ' fact' : ' facts') + (list.length < store.facts.length ? ` of ${store.facts.length}` : '');
 }
 
-function questionLine(q) {
-  const extra = q.kind === 'choice' ? [`Right option: `, richText(q.right)] : q.kind === 'number' ? [`${q.value} ${q.unit}, within ${q.tolerance}%`] : q.answer ? [richText(q.answer)] : [];
+export function questionLine(q) {
+  const extra = q.kind === 'choice' ? ['Right option: ', richText(q.right), '. Wrong options: ', q.wrong.map((w, i) => [i ? '; ' : '', richText(w)])] : q.kind === 'number' ? [`${q.value} ${q.unit}, within ${q.tolerance}%`] : q.answer ? [richText(q.answer)] : [];
   return h('li', {}, richText(q.text), h('small', {}, LEVELS[q.level], extra.length ? '. ' : '', extra));
 }
 
@@ -71,6 +71,7 @@ function drawItem() {
     h('h1', {}, richText(titleOf(f))),
     h('div', { class: 'meta' }, dot(f.type), h('span', {}, kindOf(f) + (f.source ? `. Source: ${f.source}` : ''))),
     richText(f.answer, 'div', { class: 'ans serif' }),
+    importNotes(f),
     h('div', { class: 'stat' }, [['Asked', c.asked], ['Right', c.right], ['Partly', c.partly], ['Wrong', c.wrong], ['% right', c.percent ?? '–']].map(([n, v]) => h('div', {}, h('strong', {}, String(v)), n))),
     f.keyPoints.length ? h('h2', { class: 'sec' }, 'Key points') : '',
     f.keyPoints.length ? h('ul', { class: 'serif' }, f.keyPoints.map(k => h('li', {}, richText(k)))) : '',

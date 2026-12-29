@@ -1,10 +1,11 @@
-// The Add screen, also used to edit a fact.
-import { h, dot, richText, confirmBox } from './dom.js';
+// The form to add a fact by hand. Also used to edit a fact, from the Library or from an import.
+import { h, dot, richText, importNotes, confirmBox } from './dom.js';
 import { TYPES, LEVELS, MAX_POINTS, emptyQuestion, cleanFact, titleOf } from './facts.js';
 import { store, saveFact } from './store.js';
 
-const root = document.getElementById('add');
+const root = document.getElementById('hand'), scroller = document.getElementById('add');
 const KEY = 'draft'; // an unsaved new fact survives if the tablet closes the app
+let saveEdit = saveFact; // where an edited fact goes
 let draft, editing = null, more = false, touched = false, saving = false, afterEdit = () => {};
 
 const blank = (keep = {}) => ({ name: '', topic: keep.topic ?? '', source: keep.source ?? '', type: keep.type ?? 'concept', answer: '', keyPoints: ['', '', '', ''], questions: [emptyQuestion('recall')] });
@@ -20,6 +21,8 @@ function keepDraft() {
 }
 const dropDraft = () => { try { localStorage.removeItem(KEY); } catch {} };
 
+export const isEditing = () => editing !== null;
+
 export function startAdd() {
   if (draft) return; // keep whatever is being written
   draft = readDraft() ?? blank();
@@ -27,12 +30,14 @@ export function startAdd() {
   draw();
 }
 
-// done(id) runs after saving or cancelling. Returns false if the user keeps their other edit.
-export async function startEdit(fact, done) {
+// done(id) runs after saving or cancelling. save(fact) stores the result.
+// Returns false if the user keeps their other edit.
+export async function startEdit(fact, done, save = saveFact) {
   if (editing && touched && editing !== fact.id && !await confirmBox('You have unsaved changes to another fact. Discard them?', 'Discard')) return false;
   if (editing === fact.id && touched) return true;
   editing = fact.id;
   afterEdit = done;
+  saveEdit = save;
   draft = structuredClone(fact);
   while (draft.keyPoints.length < MAX_POINTS) draft.keyPoints.push('');
   draft.questions = draft.questions.map(q => {
@@ -40,9 +45,11 @@ export async function startEdit(fact, done) {
     while (full.wrong.length < 3) full.wrong.push('');
     return full;
   });
+  if (!draft.questions.length) draft.questions.push(emptyQuestion('recall'));
   more = true;
   touched = false;
   draw();
+  scroller.scrollTop = 0;
   return true;
 }
 
@@ -109,9 +116,11 @@ function questionBlock(q, i) {
 
 function draw() {
   fieldNo = 0;
-  const top = root.scrollTop;
+  const top = scroller.scrollTop;
   const quick = h('div', {},
     h('h1', {}, editing ? 'Edit fact' : 'Add a fact'),
+    importNotes(draft),
+    draft.addedByClaude?.length || draft.check?.length ? h('button', { class: 'link', onclick: () => { draft.addedByClaude = []; draft.check = []; keepDraft(); draw(); } }, 'Remove these remarks') : '',
     field('Question', draft.questions[0], 'text'),
     field('Answer', draft, 'answer'),
     h('p', { class: 'hint' }, 'Put formulas between $ signs. In tensors, use a comma for a partial derivative and a semicolon for a covariant one: ', h('code', {}, '$V^\\mu{}_{;\\nu}$')),
@@ -139,7 +148,7 @@ function draw() {
       draw();
     } }, 'Add another question'), h('button', { class: 'btn main', onclick: save }, 'Save')));
   root.replaceChildren(h('div', { class: 'form' + (more ? ' more' : '') }, quick, extra || ''));
-  root.scrollTop = top;
+  scroller.scrollTop = top;
 }
 
 async function save() {
@@ -150,7 +159,7 @@ async function save() {
   if (problems.length) return complain(problems);
   if (saving) return; // a double tap must not save twice
   saving = true;
-  try { await saveFact(fact); } catch (e) {
+  try { await (editing ? saveEdit : saveFact)(fact); } catch (e) {
     return complain([`Not saved. The device reported: ${e?.message ?? e}`]);
   } finally { saving = false; }
   if (editing) return leaveEdit();
@@ -159,6 +168,6 @@ async function save() {
   dropDraft();
   touched = false;
   draw();
-  root.scrollTop = 0;
+  scroller.scrollTop = 0;
   document.getElementById('saved').textContent = `Saved: ${titleOf(fact)}`;
 }

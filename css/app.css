@@ -70,6 +70,29 @@ h2.sec{font-size:15px;font-weight:600;margin:18px 0 0;padding-bottom:6px;border-
 .err{border:1.5px solid var(--ink);padding:10px 14px;margin-top:16px}
 .err ul{margin:0;padding-left:18px}
 
+#ways{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:18px}
+#ways button{border-bottom:3px solid transparent;font-weight:500}
+#ways [aria-pressed=true]{border-bottom-color:var(--act);color:var(--act)}
+#add{padding-top:6px}
+#hand h1{margin-top:12px}
+.remark{border:1px solid var(--line);padding:9px 14px;margin:12px 0}
+.remark b{font-weight:600}
+.remark ul{margin:2px 0 0;padding-left:18px;font:17px/1.4 "STIX Two Text",serif}
+
+/* From notes */
+.import{display:grid;gap:0 48px;max-width:1240px}
+.import .field textarea{height:clamp(96px,20vh,220px);field-sizing:fixed}
+#review{padding-top:20px}
+a{color:var(--act);font-weight:600}
+.entry{border-bottom:1.5px solid var(--line);padding:18px 0}
+.entry h2{font:500 23px/1.2 "STIX Two Text",serif;margin:0 0 5px;overflow-wrap:anywhere}
+.entry .ans{font-size:19px;margin:10px 0}
+.entry ul.plain{list-style:none;margin:0;padding:0;font-size:17px}
+.entry ul.plain li{border-bottom:1px solid var(--hair);padding:6px 0}
+.entry li small{display:block;font:13px "Schibsted Grotesk",sans-serif;color:var(--soft)}
+.entry h3{font-size:14px;font-weight:600;margin:14px 0 2px}
+.entry .go{margin-top:14px}
+
 /* Test */
 /* During a test there is only the question. */
 body:has(#test.run:not([hidden])) #notice{display:none}
@@ -165,6 +188,7 @@ td small{grid-column:2;font-size:13px;color:var(--soft)}
 
 @media(min-width:900px) and (orientation:landscape){
   .form.more{grid-template-columns:1fr 1fr}
+  .import.review{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
   #library,#library.open{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
   #library #list{display:flex;border-right:1.5px solid var(--line)}
   #library #item{display:block}
