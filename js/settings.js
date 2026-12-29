@@ -1,8 +1,8 @@
-// The Settings screen: backup and restore.
+// The Settings screen: test length, new facts a day, backup and restore.
 import { h, confirmBox } from './dom.js';
 import { makeBackup, readBackup } from './backup.js';
 import * as db from './db.js';
-import { store, onChange, markBackedUp, replaceAll } from './store.js';
+import { store, onChange, markBackedUp, replaceAll, saveSettings } from './store.js';
 import { showDay, toDay } from './dates.js';
 
 const root = document.getElementById('settings');
@@ -12,7 +12,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 export async function saveBackup() {
   const [facts, answers] = await Promise.all([db.allFacts(), db.allAnswers()]);
-  const file = new File([makeBackup(facts, answers)], `recall-backup-${toDay()}.json`, { type: 'application/json' });
+  const file = new File([makeBackup(facts, answers, store.settings)], `recall-backup-${toDay()}.json`, { type: 'application/json' });
   // On an iPad or iPhone, the share sheet lets you choose where the file goes.
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); } catch (e) {
@@ -39,13 +39,28 @@ async function restore(file) {
   const ok = await confirmBox(`This backup${made} has ${plural(data.facts.length, 'fact')}. It will replace the ${plural(store.facts.length, 'fact')} on this device.`, 'Replace');
   if (!ok) return;
   await replaceAll(data);
+  if (made) await markBackedUp(new Date(data.savedAt).getTime()); // that file is your latest backup
   say(`Restored ${plural(data.facts.length, 'fact')}.`);
 }
 const report = work => work.catch(e => say(`That did not work. The device reported: ${e?.message ?? e}`));
 
+// Saves as soon as you leave the box. A number out of range goes back to what it was.
+function numberField(key, label, low, high) {
+  const step = by => report(saveSettings({ ...store.settings, [key]: Math.min(high, Math.max(low, store.settings[key] + by)) }));
+  return h('div', { class: 'field' }, h('span', {}, h('label', { for: key }, label)), h('div', { class: 'step' },
+    h('button', { 'aria-label': `Less: ${label}`, onclick: () => step(-1) }, '−'),
+    h('input', { id: key, inputmode: 'numeric', autocomplete: 'off', value: store.settings[key], onchange: e => {
+      const n = /^\d+$/.test(e.target.value.trim()) ? Number(e.target.value) : NaN;
+      if (n >= low && n <= high) report(saveSettings({ ...store.settings, [key]: n })); else e.target.value = store.settings[key];
+    } }),
+    h('button', { 'aria-label': `More: ${label}`, onclick: () => step(1) }, '+')));
+}
+
 function draw() {
   const input = h('input', { type: 'file', id: 'file', accept: '.json,application/json', hidden: true, onchange: e => { const f = e.target.files[0]; if (f) report(restore(f)); e.target.value = ''; } });
-  root.replaceChildren(h('h1', {}, 'Backup'),
+  root.replaceChildren(h('h1', {}, 'Tests'),
+    numberField('minutes', 'Minutes in a test', 1, 180), numberField('newPerDay', 'New facts a day, at most', 0, 500),
+    h('h1', { style: 'margin-top:36px' }, 'Backup'),
     h('p', { class: 'hint' }, 'Your facts are stored only on this device. A backup file holds all facts and past answers. Restoring one replaces everything here, so you can also use it to move to another device.'),
     h('p', {}, `Last backup: ${store.lastBackup ? showDay(toDay(new Date(store.lastBackup))) : 'never'}`),
     h('div', { class: 'go' },

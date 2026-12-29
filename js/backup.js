@@ -1,11 +1,12 @@
 // Backup files: making them, checking them, and deciding when to remind.
 import { cleanFact, titleOf, RESULTS, LEVELS } from './facts.js';
+import { cleanSettings } from './session.js';
 import { isDay } from './dates.js';
 
 const WEEK = 7 * 86400000;
 
-export function makeBackup(facts, answers, now = new Date()) {
-  return JSON.stringify({ app: 'recall', version: 1, savedAt: now.toISOString(), facts, answers }, null, 1);
+export function makeBackup(facts, answers, settings, now = new Date()) {
+  return JSON.stringify({ app: 'recall', version: 1, savedAt: now.toISOString(), settings, facts, answers }, null, 1);
 }
 
 // Returns { data } if the whole file is good, or { problem } with the reason.
@@ -31,7 +32,8 @@ export function readBackup(text) {
     answers.push({ id: a.id, factId: a.factId, at: a.at, day: a.day, result: a.result,
       level: Object.hasOwn(LEVELS, a.level) ? a.level : 'recall', question: String(a.question ?? ''), typed: String(a.typed ?? '') });
   }
-  return { data: { facts, answers, savedAt: raw.savedAt } };
+  // Backups from stage 1 have no settings.
+  return { data: { facts, answers, settings: raw.settings ? cleanSettings(raw.settings) : undefined, savedAt: raw.savedAt } };
 }
 
 // Remind a week after the last backup, or a week after the first fact if there was none.

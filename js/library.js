@@ -10,6 +10,8 @@ const view = { search: '', topic: null, type: null, sort: 'Newest' };
 let selected = null, go = () => {};
 
 const tools = { topic: h('details'), type: h('details'), sort: h('details') };
+let shown = []; // the facts in the list now, in order
+const testButton = h('button', { class: 'btn main', id: 'testlist', onclick: () => go('testlist', shown) }, 'Test me on this list');
 const body = h('tbody'), count = h('span', { id: 'count' }), none = h('div', { class: 'none' });
 const head = ['Fact', 'Added', 'Asked', 'Right', 'Partly', 'Wrong', '% right', 'Due'];
 const table = h('table', {}, h('thead', {}, h('tr', {}, head.map((t, i) => h('th', { class: i > 0 && i < 6 ? 'w' : '' }, t)))), body);
@@ -18,7 +20,7 @@ root.append(
   h('div', { id: 'list' },
     h('div', { class: 'tools' }, h('input', { id: 'find', type: 'search', placeholder: 'Search', 'aria-label': 'Search', autocomplete: 'off', oninput: e => { view.search = e.target.value; drawList(); } }), Object.values(tools)),
     h('div', { class: 'rows' }, table, none),
-    h('div', { class: 'foot' }, count)),
+    h('div', { class: 'foot' }, count, testButton)),
   item);
 
 // Tapping outside a menu closes it.
@@ -41,6 +43,8 @@ const dueText = f => f.due <= toDay() ? 'Today' : showDay(f.due);
 
 function drawList() {
   const list = selectRows(rows(), view);
+  shown = list.map(r => r.fact.id);
+  testButton.hidden = !list.length;
   body.replaceChildren(...list.map(({ fact: f, count: c }) => h('tr', { 'aria-selected': String(f.id === selected), onclick: () => openFact(f.id) },
     h('td', {}, h('button', {}, dot(f.type), h('b', {}, richText(titleOf(f))), h('small', {}, kindOf(f)),
       h('small', { class: 'cnt' }, `Added ${showDay(f.added)}. Asked\u00a0${c.asked}: ${c.right}\u00a0right, ${c.partly}\u00a0partly, ${c.wrong}\u00a0wrong`))),

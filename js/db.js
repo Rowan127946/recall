@@ -33,6 +33,12 @@ export const saveFact = fact => run('readwrite', t => { t.objectStore('facts').p
 export const getMeta = name => run('readonly', t => t.objectStore('meta').get(name));
 export const setMeta = (name, value) => run('readwrite', t => { t.objectStore('meta').put(value, name); });
 
+// The answer and the fact's new schedule are saved together or not at all.
+export const recordAnswer = (answer, fact) => run('readwrite', t => {
+  t.objectStore('answers').put(answer);
+  t.objectStore('facts').put(fact);
+});
+
 export const deleteFact = id => run('readwrite', t => {
   t.objectStore('facts').delete(id);
   const cursor = t.objectStore('answers').index('factId').openCursor(IDBKeyRange.only(id));
@@ -40,9 +46,10 @@ export const deleteFact = id => run('readwrite', t => {
 });
 
 // Used when restoring a backup. If anything fails, the old data stays as it was.
-export const replaceAll = ({ facts, answers }) => run('readwrite', t => {
+export const replaceAll = ({ facts, answers, settings }) => run('readwrite', t => {
   t.objectStore('facts').clear();
   t.objectStore('answers').clear();
   for (const f of facts) t.objectStore('facts').put(f);
   for (const a of answers) t.objectStore('answers').put(a);
+  if (settings) t.objectStore('meta').put(settings, 'settings');
 });

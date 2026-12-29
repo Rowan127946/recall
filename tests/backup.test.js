@@ -7,9 +7,11 @@ const { fact } = cleanFact({ name: 'Parsec', answer: '$3.26$ <b>ly</b>', keyPoin
 const answer = { id: 'a1', factId: fact.id, at: 5, day: '2026-12-29', result: 'partly', level: 'use', question: 'n', typed: '2' };
 
 test('a backup comes back exactly the same', () => {
-  const { data } = readBackup(makeBackup([fact], [answer]));
+  const { data } = readBackup(makeBackup([fact], [answer], { minutes: 25, newPerDay: 3 }));
   assert.deepEqual(data.facts, [fact]);
   assert.deepEqual(data.answers, [answer]);
+  assert.deepEqual(data.settings, { minutes: 25, newPerDay: 3 });
+  assert.equal(readBackup(makeBackup([fact], [answer])).data.settings, undefined);
 });
 test('bad files are refused with a reason', () => {
   assert.match(readBackup('hello').problem, /not a Recall backup/);

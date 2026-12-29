@@ -70,6 +70,55 @@ h2.sec{font-size:15px;font-weight:600;margin:18px 0 0;padding-bottom:6px;border-
 .err{border:1.5px solid var(--ink);padding:10px 14px;margin-top:16px}
 .err ul{margin:0;padding-left:18px}
 
+/* Test */
+/* During a test there is only the question. */
+body:has(#test.run:not([hidden])) #notice{display:none}
+.lab{font-size:15px;color:var(--soft);margin:0}
+.lab.top{margin:20px 0 4px}
+.run #q{font-size:clamp(25px,3.3vw,40px);line-height:1.28;max-width:25em;margin:clamp(14px,7vh,80px) 0 clamp(18px,4vh,44px);text-wrap:pretty;font-weight:400}
+.run.done #q{font-size:clamp(20px,2vw,25px);max-width:42em;margin:12px 0 20px}
+#test.run{padding-top:0}
+#bar{display:flex;align-items:center;gap:18px;color:var(--soft);padding-top:6px}
+#bar button{padding:0 12px 0 0}
+#scale{flex:1;height:22px;overflow:visible}
+#scale line{stroke:var(--line)}
+#scale circle{stroke:var(--ink);fill:var(--bg)}
+#scale .past{fill:var(--ink)}
+#body{max-width:1040px}
+#body textarea{width:100%;display:block;height:clamp(84px,18vh,150px);resize:none;border:1px solid var(--line);padding:12px 14px;font:20px/1.4 "STIX Two Text",serif}
+.num{display:flex;gap:12px}
+.num input{border:1px solid var(--line);height:56px;padding:0 14px;font:24px "STIX Two Text",serif;width:10em}
+.num input+input{width:6em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--line)}
+.opts button{text-align:left;min-height:64px;border-bottom:1px solid var(--line);font:22px/1.3 "STIX Two Text",serif;padding:8px 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.two.one{grid-template-columns:1fr}
+.two>div{padding:12px 24px 18px 0}
+.two>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.two h3{font-size:14px;font-weight:500;color:var(--soft);margin:0 0 6px}
+.two .serif{margin:0;font-size:21px;line-height:1.42}
+.two .more{font-size:18px;color:var(--soft);margin-top:10px}
+.tick{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:20px/1.3 "STIX Two Text",serif;border-bottom:1px solid var(--hair);min-height:48px;padding:6px 0}
+.box{width:22px;height:22px;border:1.5px solid var(--ink);flex:none;display:grid;place-items:center}
+[aria-checked=true] .box::after{content:"";width:12px;height:12px;background:var(--act)}
+.needs{margin:0;padding-left:20px;font-size:19px;line-height:1.5}
+.res{display:flex;border:1.5px solid var(--act);border-radius:2px}
+.res button{padding:0 18px;color:var(--act);font-weight:600}
+.res button+button{border-left:1.5px solid var(--act)}
+.res [aria-pressed=true]{background:var(--act);color:var(--on)}
+#next{margin-left:auto}
+.btn:disabled{opacity:.45;cursor:default}
+.summary{max-width:640px;margin-bottom:40px}
+.summary .stat{grid-template-columns:repeat(3,auto);margin-top:12px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;font-size:18px;border-bottom:1px solid var(--hair);padding:6px 0}
+.line small{font:14px "Schibsted Grotesk",sans-serif;color:var(--soft);white-space:nowrap}
+.step{display:flex}
+.step button{width:48px;border:1px solid var(--line);font-size:20px;color:var(--act)}
+.field .step input{width:84px;text-align:center;border-inline:0;font-family:inherit}
+/* With the keyboard open there is little room: shrink the question, never hide it. */
+.short .run #q{max-width:none;font-size:clamp(19px,2.2vw,24px);margin:4px 0 12px}
+.short #body textarea{height:76px}
+
 /* Library */
 #library{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
 #list{display:flex;flex-direction:column;min-height:0;container-type:inline-size}
@@ -98,7 +147,7 @@ td b{font:400 18px/1.2 "STIX Two Text",serif;overflow-wrap:anywhere}
 td small{grid-column:2;font-size:13px;color:var(--soft)}
 .cnt{display:none}
 @container(max-width:600px){.w{display:none}.cnt{display:block}}
-.foot{padding:12px 20px;border-top:1.5px solid var(--line)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;padding:8px 20px;border-top:1.5px solid var(--line)}
 .none{padding:40px 20px;font-size:18px}
 #item{overflow:auto;padding:22px 28px 28px;display:none}
 .open #list{display:none}
@@ -125,5 +174,10 @@ td small{grid-column:2;font-size:13px;color:var(--soft)}
   header{padding:0 14px;justify-content:space-between}
   header svg,#due{display:none}
   .tools,.foot{padding-inline:14px}
+  .two,.opts{grid-template-columns:1fr}
+  .two>div{padding-right:0}
+  .two>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .res{width:100%}
+  .res button{flex:1;padding:0 6px}
   #item{padding:14px 20px}
 }
