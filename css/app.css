@@ -1,0 +1,129 @@
+/* Day: a printed star chart. Night: observatory red, with nothing blue or white. */
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0b;--soft:#555;--line:#0b0b0b;--hair:#c4c4c4;--act:#0050b3;--on:#fff;--sel:#e9f0f9;
+  --formula:#2456c9;--unit:#7fb0ee;--definition:#fff;--structure:#f3d343;--classification:#ec8a2c;--concept:#cf2e22;--rim:#0b0b0b}
+:root.night{color-scheme:dark;--bg:#000;--ink:#ff4a3c;--soft:#dc3b30;--line:#b32a20;--hair:#551510;--act:#ff4a3c;--on:#000;--sel:#2a0805;
+  --formula:#ff4a3c;--unit:#e23a2e;--definition:#000;--structure:#b92c22;--classification:#8f2119;--concept:#6d1811;--rim:#ff4a3c}
+
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+/* --vh is the height left above the on-screen keyboard (set in app.js) */
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Schibsted Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;height:var(--vh,100dvh);overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0}
+button,summary{cursor:pointer;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,textarea{caret-color:var(--act)}
+input[type=search]{appearance:none}
+input[type=search]::-webkit-search-cancel-button{display:none}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+::selection{background:var(--act);color:var(--on)}
+::placeholder{color:var(--soft);opacity:1}
+[hidden]{display:none!important}
+.serif{font-family:"STIX Two Text",Georgia,serif}
+math{font-family:"STIX Two Math",math;font-size:1.05em}
+.eq{display:block;overflow-x:auto;overflow-y:hidden;padding:6px 0}
+.eq math{display:block math;width:fit-content;margin:0}
+.badmath{font-family:monospace;font-size:.85em;text-decoration:underline wavy}
+.text{white-space:pre-line;overflow-wrap:anywhere}
+
+header{display:flex;align-items:center;gap:clamp(14px,3vw,30px);padding:0 20px;border-bottom:1.5px solid var(--line);flex:none}
+header svg{width:34px;height:34px;flex:none}
+nav{display:flex;gap:clamp(14px,3vw,30px)}
+header button{min-height:52px;font-weight:500;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+nav [aria-current]{border-bottom-color:var(--act);color:var(--act)}
+#due{margin-left:auto;white-space:nowrap}
+main{flex:1;min-height:0;display:flex}
+main>section{flex:1;min-height:0;overflow:auto}
+#notice{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:4px 20px;border-bottom:1px solid var(--line);min-height:44px;flex:none}
+#notice button{color:var(--act);font-weight:600}
+
+.btn{padding:0 22px;font-weight:600;border:1.5px solid var(--act);color:var(--act);border-radius:2px}
+.btn.main{background:var(--act);color:var(--on)}
+.link{color:var(--act);font-weight:600}
+.go{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+dialog{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:24px;max-width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:var(--bg);opacity:.8}
+dialog p{margin:0;font-size:17px}
+
+/* Star dots for the fact types */
+.dot{display:inline-block;border-radius:50%;border:1px solid var(--rim);flex:none;width:var(--s);height:var(--s);background:var(--c)}
+.dot.formula{--c:var(--formula);--s:15px}.dot.unit{--c:var(--unit);--s:9px}.dot.definition{--c:var(--definition);--s:12px}
+.dot.structure{--c:var(--structure);--s:13px}.dot.classification{--c:var(--classification);--s:11px}.dot.concept{--c:var(--concept);--s:14px}
+
+/* Add and edit */
+#add,#settings,#test{padding:20px max(20px,4vw) 32px}
+.form{max-width:1120px;display:grid;gap:0 48px;align-items:start}
+h1{font:500 28px/1.15 "STIX Two Text",serif;margin:0 0 6px}
+h2.sec{font-size:15px;font-weight:600;margin:18px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.field{display:block;margin-top:14px}
+.field>span,.cap{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+.cap{margin-top:14px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);padding:10px 12px;font:18px/1.4 "STIX Two Text",serif;display:block}
+.field input{height:46px}
+.field textarea{min-height:76px;resize:vertical;field-sizing:content;max-height:40vh}
+.preview{font-size:19px;padding:8px 0 0 13px}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0;max-width:62ch}
+.hint code{font-size:13px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{display:flex;align-items:center;gap:8px;padding:0 13px;border:1px solid var(--hair);border-radius:2px}
+.pick [aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);color:var(--act);font-weight:600}
+.block{border-bottom:1px solid var(--line);padding-bottom:16px}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.err{border:1.5px solid var(--ink);padding:10px 14px;margin-top:16px}
+.err ul{margin:0;padding-left:18px}
+
+/* Library */
+#library{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+#list{display:flex;flex-direction:column;min-height:0;container-type:inline-size}
+.tools{display:flex;flex-wrap:wrap;gap:0 20px;padding:0 20px;align-items:center;border-bottom:1px solid var(--line)}
+#find{flex:1 1 150px;height:48px;font-size:16px}
+#find:focus{outline:0;box-shadow:inset 0 -2px var(--act)}
+details{position:relative}
+summary{list-style:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";border:4px solid transparent;border-top:5px solid var(--ink);margin-top:5px}
+summary span{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.menu{position:absolute;right:0;top:44px;z-index:5;background:var(--bg);border:1.5px solid var(--line);min-width:190px;max-width:80vw;max-height:min(360px,50vh);overflow:auto}
+.menu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:0 14px}
+.menu [aria-pressed=true]{color:var(--act);font-weight:700}
+.rows{flex:1;overflow:auto;min-height:0}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--bg);font-size:13px;font-weight:500;color:var(--soft);text-align:right;padding:8px 0 6px 10px;box-shadow:inset 0 -1px var(--line);z-index:1;white-space:nowrap}
+td{border-bottom:1px solid var(--hair);padding:6px 0 6px 10px;text-align:right;white-space:nowrap;height:50px}
+td:not(:first-child),.stat strong,#item li span{font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:20px;white-space:normal}
+th:last-child,td:last-child{padding-right:20px}
+tbody tr{cursor:pointer}
+tr[aria-selected=true] td{background:var(--sel)}
+td button{display:grid;grid-template-columns:20px 1fr;align-items:center;text-align:left;width:100%;min-height:0}
+td b{font:400 18px/1.2 "STIX Two Text",serif;overflow-wrap:anywhere}
+td small{grid-column:2;font-size:13px;color:var(--soft)}
+.cnt{display:none}
+@container(max-width:600px){.w{display:none}.cnt{display:block}}
+.foot{padding:12px 20px;border-top:1.5px solid var(--line)}
+.none{padding:40px 20px;font-size:18px}
+#item{overflow:auto;padding:22px 28px 28px;display:none}
+.open #list{display:none}
+.open #item{display:block}
+#item h1{font-size:30px;text-wrap:balance;overflow-wrap:anywhere}
+.meta{display:flex;align-items:center;gap:8px;color:var(--soft)}
+.ans{font-size:21px;line-height:1.45;margin:18px 0}
+#item ul{list-style:none;margin:0;padding:0}
+#item li{border-bottom:1px solid var(--hair);padding:7px 0}
+#item li small{display:block;font:13px "Schibsted Grotesk",sans-serif;color:var(--soft)}
+#item ul.serif{font-size:18px}
+.stat{display:grid;grid-template-columns:repeat(5,auto);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+.stat div{font-size:13px;color:var(--soft)}
+.stat strong{display:block;font-size:22px;font-weight:500;color:var(--ink)}
+
+@media(min-width:900px) and (orientation:landscape){
+  .form.more{grid-template-columns:1fr 1fr}
+  #library,#library.open{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+  #library #list{display:flex;border-right:1.5px solid var(--line)}
+  #library #item{display:block}
+  #back{display:none}
+}
+@media(max-width:640px){
+  header{padding:0 14px;justify-content:space-between}
+  header svg,#due{display:none}
+  .tools,.foot{padding-inline:14px}
+  #item{padding:14px 20px}
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recall</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<!-- Only this app's own files may load or run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" role="img" aria-label="Recall"><path d="M9 47 25 34 38 41 54 14" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" stroke="var(--bg)" stroke-width="2.5"><circle cx="9" cy="47" r="5"/><circle cx="25" cy="34" r="8.5"/><circle cx="38" cy="41" r="4.5"/><circle cx="54" cy="14" r="7"/></g></svg>
+  <nav>
+    <button data-go="add">Add</button>
+    <button data-go="test">Test</button>
+    <button data-go="library">Library</button>
+    <button data-go="settings">Settings</button>
+  </nav>
+  <span id="due"></span>
+  <button id="night">Night</button>
+</header>
+<div id="notice" role="status" hidden></div>
+<main>
+  <section id="add" hidden></section>
+  <section id="test" hidden></section>
+  <section id="library" hidden></section>
+  <section id="settings" hidden></section>
+</main>
+<dialog id="ask"></dialog>
+<noscript>Recall needs JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
