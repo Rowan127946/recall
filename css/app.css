@@ -6,6 +6,7 @@
 
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{background:var(--bg);overscroll-behavior:none}
 /* --vh is the height left above the on-screen keyboard (set in app.js) */
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Schibsted Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;height:var(--vh,100dvh);overflow:hidden}
 button,input,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0}
@@ -32,8 +33,8 @@ nav [aria-current]{border-bottom-color:var(--act);color:var(--act)}
 #due{margin-left:auto;white-space:nowrap}
 main{flex:1;min-height:0;display:flex}
 main>section{flex:1;min-height:0;overflow:auto}
-#notice{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:4px 20px;border-bottom:1px solid var(--line);min-height:44px;flex:none}
-#notice button{color:var(--act);font-weight:600}
+.notice{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:4px 20px;border-bottom:1px solid var(--line);min-height:44px;flex:none}
+.notice button{color:var(--act);font-weight:600}
 
 .btn{padding:0 22px;font-weight:600;border:1.5px solid var(--act);color:var(--act);border-radius:2px}
 .btn.main{background:var(--act);color:var(--on)}
@@ -95,7 +96,7 @@ a{color:var(--act);font-weight:600}
 
 /* Test */
 /* During a test there is only the question. */
-body:has(#test.run:not([hidden])) #notice{display:none}
+body:has(#test.run:not([hidden])) .notice{display:none}
 .lab{font-size:15px;color:var(--soft);margin:0}
 .lab.top{margin:20px 0 4px}
 .run #q{font-size:clamp(25px,3.3vw,40px);line-height:1.28;max-width:25em;margin:clamp(14px,7vh,80px) 0 clamp(18px,4vh,44px);text-wrap:pretty;font-weight:400}

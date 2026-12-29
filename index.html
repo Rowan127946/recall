@@ -8,6 +8,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recall">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 <script src="js/theme.js"></script>
@@ -24,7 +29,8 @@
   <span id="due"></span>
   <button id="night">Night</button>
 </header>
-<div id="notice" role="status" hidden></div>
+<div id="update" class="notice" role="status" hidden></div>
+<div id="notice" class="notice" role="status" hidden></div>
 <main>
   <section id="add" hidden>
     <div id="ways"></div>

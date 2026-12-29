@@ -3,6 +3,7 @@ import { h, confirmBox } from './dom.js';
 import { makeBackup, readBackup } from './backup.js';
 import * as db from './db.js';
 import { store, onChange, markBackedUp, replaceAll, saveSettings } from './store.js';
+import { offline, onOffline, isInstalled } from './offline.js';
 import { showDay, toDay } from './dates.js';
 
 const root = document.getElementById('settings');
@@ -56,6 +57,15 @@ function numberField(key, label, low, high) {
     h('button', { 'aria-label': `More: ${label}`, onclick: () => step(1) }, '+')));
 }
 
+function installHelp() {
+  if (isInstalled()) return h('p', {}, 'Installed on this device.');
+  if (offline.install) return h('div', { class: 'go' }, h('button', { class: 'btn', id: 'install', onclick: offline.install }, 'Install'));
+  const apple = /iPad|iPhone|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+  return h('p', { class: 'hint' }, apple
+    ? 'To install: make a backup first. Then in Safari, tap Share and choose Add to Home Screen. The installed app starts empty, so open it and restore the backup there.'
+    : 'To install: open the browser menu and choose Install app or Add to Home screen.');
+}
+
 function draw() {
   const input = h('input', { type: 'file', id: 'file', accept: '.json,application/json', hidden: true, onchange: e => { const f = e.target.files[0]; if (f) report(restore(f)); e.target.value = ''; } });
   root.replaceChildren(h('h1', {}, 'Tests'),
@@ -66,6 +76,10 @@ function draw() {
     h('div', { class: 'go' },
       h('button', { class: 'btn main', id: 'backup', disabled: !store.facts.length, onclick: () => report(saveBackup()) }, 'Back up now'),
       h('button', { class: 'btn', id: 'restore', onclick: () => input.click() }, 'Restore a backup'), input),
-    h('p', { role: 'status', id: 'message' }, message));
+    h('p', { role: 'status', id: 'message' }, message),
+    h('h1', { style: 'margin-top:36px' }, 'This app'),
+    h('p', { id: 'offline' }, offline.state),
+    installHelp());
 }
 onChange(draw);
+onOffline(draw);

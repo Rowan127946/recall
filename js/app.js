@@ -6,6 +6,7 @@ import { initTest, testList } from './test.js';
 import { startAdd, startEdit, isEditing } from './add.js';
 import { initNotes, showNotes } from './notes.js';
 import './settings.js';
+import { startOffline } from './offline.js';
 import { backupIsDue } from './backup.js';
 import { toDay } from './dates.js';
 
@@ -95,6 +96,7 @@ vv?.addEventListener('resize', () => {
 initLibrary(go);
 initTest(go);
 initNotes(go);
+startOffline();
 let day = toDay();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && day !== toDay()) { day = toDay(); load(); } });
 try {
