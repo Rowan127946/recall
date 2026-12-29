@@ -4,11 +4,11 @@
 // browser refuses a file from another version and an update is stored completely or not at all.
 
 // LIST START
-const VERSION = 'b81b94a2';
+const VERSION = '4ebe6816';
 const FILES = {
-  'index.html': 'fLvfJFD5++FeXgDVx1ClGodZu9vU3DD7ZLlenqV8ybY=',
+  'index.html': 'GW3KKefGOsUu9v2BQhbSDcrHRklctZ7brkQVDjkxyYQ=',
   'manifest.webmanifest': 'TxIc2ZvwcYgeHhzkFRNXxTt7uyv5Tm+kSP6Z2rkecSA=',
-  'icon.svg': '3G43MZnF2RToA6hq36vZkfE2lWjr0kNCVNgTAo/zmxQ=',
+  'icon.svg': 'v3PmDHH4vSzedYUP/FLxDZfLks85mYBraPYjUFnlmng=',
   'css/app.css': 'ie8U02T3nXJ/mG6/WJC0Vri05aRbOYNiN5wPwxP0uGA=',
   'css/fonts.css': 'vegIjhK28hTndL5rXZkzafbYv/np5u2t6D4ESRLEXxc=',
   'js/add.js': '+D195/P0dxFjNdfM2x4szV81AuoNZI4A4zlnV5x/hWE=',
@@ -32,10 +32,10 @@ const FILES = {
   'js/test.js': 'kI47Xb5yhF93piTLbCXbuk6velONsyR8bIezjCvTBBQ=',
   'js/theme.js': 'DDY6lI3M8wShOsRsRwPZcEuncfklZA+ZTtz7ITsmmbw=',
   'js/units.js': 'gMeQ2PrGizsQ4J+AvPU52w+HZ0ngb8ctBOayKhIIYkQ=',
-  'icons/apple-touch-icon.png': '08I1T1qE9A+l1nQJivwi05MdNuurmmoyV9kPf4rnkQo=',
-  'icons/icon-192.png': 'CI696A4PcejoD8aOV9oWd6GL3AXU0fINjmR4kgRQVa0=',
-  'icons/icon-512.png': 'H9elU8/5JAw3ryWD+fqp1X10BiKevwVz1m3CR+LStBM=',
-  'icons/icon-maskable-512.png': 'F3LV6eWm/4zbS3g9pkFBdu/+R7VHhOHPrNalDIYlQGE=',
+  'icons/apple-touch-icon.png': '5/13IQ3aE+gL8uKVpJqitJuiNdj65Lzwu4ulSysS0Ks=',
+  'icons/icon-192.png': 'a2HX4vRiF+2dMcnyUvCj0/YVAXFyxlrKBNfUHhtKuKY=',
+  'icons/icon-512.png': '7RXNDvVG9arGx/EtBb5eq6VjE71zsmPSxL8sIdLpcDk=',
+  'icons/icon-maskable-512.png': 'BybnOLZM2sabGg7VispQI5r+rrXGYGPRVQNhh0mjsO0=',
   'fonts/schibsted-grotesk-extra-wght-normal.woff2': 'jBOnn4yleE8AYFF7j6b4SGmGk+EG6QgSpxLvOpmU19A=',
   'fonts/schibsted-grotesk-latin-ext-wght-normal.woff2': '1yPDjXprtQyALyQnofJlowzextRKJ2Jr4s+AAgfjXC0=',
   'fonts/schibsted-grotesk-latin-wght-normal.woff2': 'PRbu1YQG9Sq2rb44+plAfdVkukxyfPO8V6jbsd3tsW4=',
